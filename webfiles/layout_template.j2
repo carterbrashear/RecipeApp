@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Recipe App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('style') }}">
+</head>
+<body>
+    <div class="nav-bar no-print">
+        <a href="{{ url_for('feed') }}">Feed</a>
+        {% if session.get('user_id') %}
+            <span style="color: #888;">Logged in as {{ session['username'] }}</span>
+            <a href="{{ url_for('my_log') }}" style="margin-left: 15px;">My Log</a>
+            <a href="{{ url_for('logout') }}" style="float:right">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login_page') }}" style="float:right">Login / Register</a>
+        {% endif %}
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages no-print">
+          {% for message in messages %}
+            <div>{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

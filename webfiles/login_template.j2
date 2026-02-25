@@ -1,0 +1,17 @@
+{% extends "layout" %}
+
+{% block content %}
+    <h1 class="recipe-text">Login / Register</h1>
+    <div class="recipe" style="max-width: 400px;">
+        <form method="post">
+            <label class="recipe-text" style="display:block;">Username:</label>
+            <input type="text" name="username" required style="width: 100%; margin-bottom: 10px;">
+
+            <label class="recipe-text" style="display:block;">Password:</label>
+            <input type="password" name="password" required style="width: 100%; margin-bottom: 10px;">
+
+            <button type="submit" name="action" value="login">Login</button>
+            <button type="submit" name="action" value="register">Register</button>
+        </form>
+    </div>
+{% endblock %}

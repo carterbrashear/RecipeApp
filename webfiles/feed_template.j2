@@ -1,0 +1,63 @@
+{% extends "layout" %}
+
+{% block content %}
+    <h1 class="recipe-text">PostgreSQL Recipe Project</h1>
+
+    <form class="no-print" action="{{ url_for('search') if search_query else url_for('feed') }}" method="get" style="margin-bottom: 1rem;">
+        {% if search_query %}
+            <input type="hidden" name="query" value="{{ search_query }}">
+        {% endif %}
+        <label class="recipe-text" for="category-select">Category:</label>
+        <select class="category-select" id="category-select" name="category" onchange="document.getElementById('subcategory-select').value='all'; this.form.submit()">
+            <option value="all" {% if not selected_category %}selected{% endif %}>All</option>
+            {% for cat in categories or [] %}
+                <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+
+        <label class="recipe-text" for="subcategory-select">Subcategory:</label>
+        <select class="category-select" id="subcategory-select" name="subcategory" onchange="this.form.submit()">
+            <option value="all" {% if not selected_subcategory %}selected{% endif %}>All</option>
+            {% for sub in subcategories or [] %}
+                <option value="{{ sub }}" {% if selected_subcategory == sub %}selected{% endif %}>{{ sub }}</option>
+            {% endfor %}
+        </select>
+        <noscript><button type="submit">Apply</button></noscript>
+    </form>
+
+    <form class="no-print" action="{{ url_for('search') }}" method="get" style="margin-bottom: 1rem;">
+        <label class="recipe-text">
+            Search:
+            <input name="query" type="text" value="{{ search_query or '' }}" />
+        </label>
+        {% if selected_category %}
+            <input type="hidden" name="category" value="{{ selected_category }}">
+        {% else %}
+            <input type="hidden" name="category" value="all">
+        {% endif %}
+        {% if selected_subcategory %}
+            <input type="hidden" name="subcategory" value="{{ selected_subcategory }}">
+        {% else %}
+            <input type="hidden" name="subcategory" value="all">
+        {% endif %}
+        <button type="submit">Go</button>
+    </form>
+
+    <h2 class="recipe-text">
+        {% if search_query %}Search Results{% else %}Feed{% endif %}
+    </h2>
+
+    <div class="feed">
+        {% for recipe in recipes %}
+            <a href="{{ url_for('recipe_page', recipe_id=recipe.recipe_id) }}">
+            <div class="recipe">
+                <h2 class="recipe-text">{{ recipe.title }}</h2>
+                <p class="recipe-text category">{{ recipe.category }} / {{ recipe.subcategory }}</p>
+                <p class="recipe-text">{{ recipe.description }}</p>
+            </div>
+            </a>
+        {% else %}
+            <p class="recipe-text">No recipes found.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

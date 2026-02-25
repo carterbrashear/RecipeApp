@@ -1,0 +1,27 @@
+{% extends "layout" %}
+
+{% block title %}My Log{% endblock %}
+
+{% block content %}
+  <h1 class="recipe-text">My Log</h1>
+
+  {% if entries and entries|length > 0 %}
+    <div class="feed">
+      {% for e in entries %}
+        <a href="{{ url_for('recipe_page', recipe_id=e.recipe_id) }}">
+          <div class="recipe">
+            <h2 class="recipe-text">{{ e.title }}</h2>
+            <p class="recipe-text category">{{ e.category }} / {{ e.subcategory }}</p>
+            <p class="recipe-text" style="color:#aaa;">Logged at: {{ e.date_time }}</p>
+          </div>
+        </a>
+        <form action="{{ url_for('delete_log_entry', recipe_id=e.recipe_id) }}" method="post" style="margin: 6px 0 20px 0;">
+          <input type="hidden" name="date_time_str" value="{{ e.date_time_str }}" />
+          <button class="recipe-page-button" style="background:#7b2d2d;">Remove</button>
+        </form>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="recipe-text">Your log is empty. Visit a recipe and press "Add to Log".</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "layout" %}
+
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block content %}
+    <h1 class="recipe-page-text">{{ recipe.title }}</h1>
+    <p class="recipe-page-text">{{ recipe.description }}</p>
+
+    <h3 class="recipe-page-text">Ingredients</h3>
+    <ul>
+        {% for ingredient in ingredients %}
+            <li class="recipe-page-text">{{ ingredient.name }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3 class="recipe-page-text">Directions</h3>
+    <ol>
+        {% for direction in directions %}
+            <li class="recipe-page-text">{{ direction.contents }}</li>
+        {% endfor %}
+    </ol>
+
+    <br>
+
+    <button class="no-print" onClick="print()">Print</button>
+
+    <div class="no-print">
+    <hr style="border-color: #333;">
+
+    {% if session.get('user_id') %}
+        <form action="{{ url_for('like', recipe_id=recipe.recipe_id) }}" method="post" style="display:inline;">
+            <button class="recipe-page-button">
+                {% if is_liked %}Unlike{% else %}Like{% endif %}
+            </button>
+        </form>
+        <span class="recipe-page-text" style="margin-left: 10px;">Likes: {{ like_count }}</span>
+
+        <br><br>
+        <form action="{{ url_for('add_to_log', recipe_id=recipe.recipe_id) }}" method="post" style="display:inline;">
+            <button class="recipe-page-button">
+                {% if log_count and log_count > 0 %}Add Again{% else %}Add to Log{% endif %}
+            </button>
+        </form>
+        {% if log_count and log_count > 0 %}
+            <span class="recipe-page-text" style="margin-left: 10px; color:#aaa;">Logged {{ log_count }} time{% if log_count != 1 %}s{% endif %}</span>
+        {% endif %}
+
+        <br><br>
+        <form action="{{ url_for('add_comment', recipe_id=recipe.recipe_id) }}" method="post">
+            <label class="recipe-page-text" for="comment-text">Comment:</label>
+            <textarea id="comment-text" name="comment" cols="60" rows="3" style="display:block; margin-top:5px;" required></textarea>
+            <button class="recipe-page-button" style="margin-top:5px;">Post</button>
+        </form>
+    {% else %}
+        <p class="recipe-page-text">
+            <a href="{{ url_for('login_page') }}" style="color: #8ab4f8;">Log in</a> to like, comment, or add to your log.
+        </p>
+    {% endif %}
+
+    <hr style="border-color: #333; margin-top:20px;">
+    <h3 class="recipe-page-text">Comments</h3>
+    {% if comments and comments|length > 0 %}
+        <ul style="list-style: none; padding-left: 0;">
+            {% for c in comments %}
+                <li style="margin-bottom:12px;">
+                    <div class="recipe-page-text" style="font-weight:600;">{{ c.username }} <span style="font-weight:400; color:#999;">• {{ c.created_at }}</span></div>
+                    <div class="recipe-page-text">{{ c.comment }}</div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="recipe-page-text">No comments yet. Be the first to comment!</p>
+    {% endif %}
+    </div>
+{% endblock %}

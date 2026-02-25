@@ -1,0 +1,94 @@
+body {
+    background-color: rgb(15, 15, 15);
+    padding: 5%;
+}
+
+.recipe-text {
+    color: rgb(200, 200, 200);
+    margin-top: 5px;
+    margin-bottom: 3px;
+}
+
+.recipe-page-text {
+    color: rgb(200, 200, 200);
+}
+
+input {
+    color: rgb(223, 223, 223);
+    background-color: rgb(30, 30, 30);
+    border: 1px solid black;
+}
+
+button {
+    color: rgb(223, 223, 223);
+    background-color: rgb(30, 30, 30);
+    border-color: rgb(42, 42, 42);
+}
+
+.recipe {
+    background-color: rgb(30, 30, 30);
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 15px;
+}
+
+.feed {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    justify-content: center;
+    align-content: center;
+}
+
+.recipe-page-button {
+    font-size: 20px;
+}
+
+.category {
+}
+
+a {
+    text-decoration: none;
+}
+
+textarea {
+    background-color: rgb(30, 30, 30);
+    color: white;
+}
+
+.flash-messages {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #444;
+    background-color: #222;
+    color: #eee;
+}
+.nav-bar {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #2a2a2a;
+}
+.nav-bar a {
+    color: #ddd;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.category-select {
+    border-style: solid;
+    border-color: black;
+    border-width: thin;
+    border-radius: 20px;
+    background-color: #222222;
+    color: white;
+}
+
+@media print
+{    
+    .no-print, .no-print *
+    {
+        display: none !important;
+    }
+}
+
